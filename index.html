@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特定文字削除ツール</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box; /* 枠線を含めたサイズ計算 */
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 1rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .copy-btn {
+            background-color: #28a745;
+        }
+        .copy-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>特定文字削除ツール</h2>
+
+    <label for="targetChar">削除したい文字（デフォルトは ** です）</label>
+    <input type="text" id="targetChar" value="**" placeholder="削除したい文字を入力">
+
+    <label for="inputText">元のテキスト</label>
+    <textarea id="inputText" placeholder="ここにテキストを貼り付けてください..."></textarea>
+
+    <button onclick="removeString()">削除を実行する</button>
+
+    <label for="outputText">結果</label>
+    <textarea id="outputText" readonly placeholder="ここに結果が表示されます"></textarea>
+    
+    <button class="copy-btn" onclick="copyResult()">結果をコピーする</button>
+</div>
+
+<script>
+    function removeString() {
+        // 入力値を取得
+        const text = document.getElementById('inputText').value;
+        const target = document.getElementById('targetChar').value;
+
+        if (!target) {
+            alert("削除したい文字を指定してください。");
+            return;
+        }
+
+        // 指定文字をすべて空文字に置換 (replaceAllを使用)
+        // 特殊文字のエスケープ処理が必要な場合を考慮し、split/joinを使用する方法もありますが、
+        // 単純な文字列置換にはreplaceAllが現代的で高速です。
+        const result = text.replaceAll(target, '');
+
+        // 結果を表示
+        document.getElementById('outputText').value = result;
+    }
+
+    function copyResult() {
+        const outputText = document.getElementById('outputText');
+        
+        if (!outputText.value) return;
+
+        outputText.select();
+        outputText.setSelectionRange(0, 99999); // モバイル対応
+
+        navigator.clipboard.writeText(outputText.value).then(() => {
+            alert("コピーしました！");
+        }).catch(err => {
+            console.error('コピーに失敗しました', err);
+        });
+    }
+</script>
+
+</body>
+</html>
